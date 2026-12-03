@@ -69,6 +69,17 @@ safe_parse <- function(expr, filelabel) {
 lonlat_parser_autocrs <- function(lonlat.fn) {
     lonlatdf <- mar:::.read_lonlat(lonlat.fn)
     spans <- apply(as.matrix(lonlatdf[, 2:3]), 2, function(xx) diff(range(xx)))
+    # several samples may share identical coordinates, but the samples must
+    # enclose an area; otherwise there is no spatial structure to analyse
+    if (any(spans == 0)) {
+        stop(
+            "The sample coordinates cover no area (all samples share the same ",
+            "longitude and/or latitude), so there is no spatial structure to analyze ",
+            "and MAR analyses should not be run. Identical coordinates for several samples are ",
+            "allowed, but the samples must span an area.",
+            call. = FALSE
+        )
+    }
     mapcrs <- if (any(spans > spanmax)) largecrs else smallcrs
     mar::lonlat_parser(lonlat.fn, mapres = NULL, mapcrs = mapcrs)
 }

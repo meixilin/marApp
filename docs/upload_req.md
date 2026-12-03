@@ -18,6 +18,8 @@ Although shinyapps.io is secure-by-design, users should avoid uploading sensitiv
 5. Coordinates are interpreted as decimal degrees on WGS84 (EPSG:4326).
     - If coordinates span more than 10 degrees, coordinates are reprojected onto the Equal Earth Greenwich (EPSG: 8857) to preserve equal area per grid cell. Otherwise, coordinates are kept on WGS84 (EPSG:4326) for downstream analysis.
 6. No missing values allowed.
+7. Multiple samples may share identical coordinates; they are assigned to the same grid cell.
+8. The samples must cover an area, i.e. have a non-zero range in both longitude and latitude. If all samples share one point, or lie on a single meridian or parallel, there is no spatial structure to analyze and MAR analyses should not be run.
 
 Example file with 5 samples and **no** sample id file is provided:
 
